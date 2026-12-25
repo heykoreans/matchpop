@@ -483,6 +483,7 @@
   .modal-overlay.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal-box {
+    touch-action: pan-y;
     background: linear-gradient(160deg, #FFF8E7, #FFE5A0);
     border-radius: 28px;
     padding: 26px 22px;
@@ -983,6 +984,67 @@
   .loading { padding: 30px; text-align: center; color: #6B4E92; }
   .how-content { text-align: left; padding: 0 8px; line-height: 1.6; font-size: 0.95rem; }
   .how-content p { margin-bottom: 8px; }
+
+  /* ===== v4: modes, helpers, golden pair, album ===== */
+  .screen { justify-content: flex-start; }
+  .screen-inner { margin: auto 0; }
+  .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 380px; }
+  .mode-btn {
+    font-family: 'Fredoka', system-ui, sans-serif; border: 3px solid #fff; border-radius: 20px; padding: 10px 8px 9px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px; color: #fff; cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.14), 0 8px 18px rgba(0,0,0,0.1); transition: transform 0.12s;
+  }
+  .mode-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.14); }
+  .mode-btn .mi { font-size: 1.7rem; line-height: 1.1; }
+  .mode-btn b { font-family: 'Bagel Fat One', cursive; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.03em; }
+  .mode-btn small { font-size: 0.76rem; font-weight: 600; opacity: 0.95; }
+  .m-duel { background: linear-gradient(135deg, #5BABFF, #7C6BFF); }
+  .m-rush { background: linear-gradient(135deg, #FFB03D, #FF6B4B); }
+  .album-hint { margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: #FF4081; }
+  #album-card { cursor: pointer; }
+  .album-head { font-family: 'Bagel Fat One', cursive; color: #6B4E92; font-size: 1.05rem; margin: 4px 2px 8px; display: flex; justify-content: space-between; }
+  .album-head span { color: #FF4081; font-size: 0.9rem; }
+  .album-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .album-cell { aspect-ratio: 4/5; background: rgba(255,255,255,0.75); border-radius: 14px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(0,0,0,0.07); overflow: hidden; }
+  .album-cell .ae { font-size: 1.9rem; line-height: 1; }
+  .album-cell:not(.got) .ae { opacity: 0.35; filter: grayscale(1); font-size: 1.4rem; }
+  .album-cell.got { cursor: pointer; background: linear-gradient(160deg, #FFF8E7, #FFE5F1); border: 2px solid #fff; }
+  .album-cell .aw { font-family: 'Bagel Fat One', cursive; font-size: 0.6rem; margin-top: 5px; color: #3D2C5F; letter-spacing: 0.03em; }
+  .album-cell .ai { width: 100%; height: 100%; background-size: cover; background-position: center; }
+  .album-cell.boing { animation: boing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes boing { 40% { transform: scale(1.14) rotate(-4deg); } 100% { transform: scale(1); } }
+
+  .game-area.with-helpers { padding-bottom: 78px; }
+  @media (max-width: 500px) { .game-area { padding-top: 88px; } }
+  .helper-bar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); display: none; gap: 8px; z-index: 20; }
+  .helper-btn { font-family: 'Fredoka', system-ui, sans-serif; background: rgba(255,255,255,0.96); border: 3px solid #fff; border-radius: 16px;
+    padding: 5px 10px 4px; min-width: 88px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; cursor: pointer;
+    color: #3D2C5F; font-weight: 700; font-size: 0.8rem; box-shadow: 0 4px 0 rgba(0,0,0,0.12), 0 6px 14px rgba(0,0,0,0.12); }
+  .helper-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.12); }
+  .helper-btn .hi { font-size: 1.25rem; line-height: 1.1; }
+  .helper-btn small { font-family: 'Bagel Fat One', cursive; font-weight: 400; color: #FF9A2E; font-size: 0.78rem; }
+  .helper-btn.off { opacity: 0.45; }
+  .card.hint .card-face { animation: hintGlow 0.6s ease-in-out 3; }
+  @keyframes hintGlow { 50% { box-shadow: 0 0 0 6px #FFD93D, 0 0 34px 8px #FFC400; } }
+  .card.gold .card-front { box-shadow: inset 0 0 0 5px #FFC400, 0 0 22px rgba(255,196,0,0.75) !important; }
+  .gold-tag { position: absolute; top: 3px; left: 5px; z-index: 5; font-size: calc(var(--card-w, 100px) * 0.2); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25)); animation: goldTw 0.9s ease-in-out infinite alternate; }
+  @keyframes goldTw { from { transform: scale(0.85) rotate(-10deg); } to { transform: scale(1.15) rotate(10deg); } }
+
+  .duel-bar { display: none; gap: 10px; align-items: center; justify-content: center; }
+  .duel-p { background: rgba(255,255,255,0.95); border-radius: 999px; padding: 5px 12px; font-weight: 700; display: flex; gap: 8px; align-items: center;
+    border: 3px solid #fff; opacity: 0.55; transition: all 0.2s; max-width: 42vw; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+  .duel-p .dn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+  .duel-p .ds { font-family: 'Bagel Fat One', cursive; font-size: 1.3rem; line-height: 1; }
+  .duel-p.on { opacity: 1; transform: scale(1.1); }
+  .duel-p.p0 .ds { color: #FF4081; } .duel-p.p1 .ds { color: #2F86F6; }
+  .duel-p.p0.on { border-color: #FF6B9D; box-shadow: 0 0 0 4px rgba(255,107,157,0.3), 0 3px 10px rgba(0,0,0,0.12); }
+  .duel-p.p1.on { border-color: #5BABFF; box-shadow: 0 0 0 4px rgba(91,171,255,0.3), 0 3px 10px rgba(0,0,0,0.12); }
+  .size-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .size-grid .btn { min-width: 0; padding: 12px 8px; font-size: 1rem; }
+  .name-row { display: flex; gap: 8px; }
+  .name-row .input-field { padding: 10px 8px; font-size: 0.95rem; min-width: 0; }
+  .name-row .input-field.n0 { border-color: #FFB7CF; } .name-row .input-field.n1 { border-color: #A8CFFF; }
 </style>
 </head>
 <body>
@@ -1005,37 +1067,35 @@
   </div>
     <div class="subtitle" style="margin-top:4px;font-size:0.95rem;opacity:0.85">A brain game that makes you smarter 🧠</div>
 
-    <div class="theme-tiles-row" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:380px;margin:8px 0 4px">
-      <div class="tt" style="background:#FFE8D9;color:#FF7E47;padding:8px 4px;border-radius:14px;text-align:center;font-size:0.72rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.06)"><div style="font-size:1.5rem;line-height:1">🐾</div>Animals</div>
-      <div class="tt" style="background:#FFE0E0;color:#E84B4B;padding:8px 4px;border-radius:14px;text-align:center;font-size:0.72rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.06)"><div style="font-size:1.5rem;line-height:1">🍎</div>Foods</div>
-      <div class="tt" style="background:#D9F5E3;color:#3FA86A;padding:8px 4px;border-radius:14px;text-align:center;font-size:0.72rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.06)"><div style="font-size:1.5rem;line-height:1">🌿</div>Nature</div>
-      <div class="tt" style="background:#D9EAFE;color:#3A7CDA;padding:8px 4px;border-radius:14px;text-align:center;font-size:0.72rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.06)"><div style="font-size:1.5rem;line-height:1">🎈</div>World</div>
-      <div class="tt" style="background:#EBDDF6;color:#7B4FB8;padding:8px 4px;border-radius:14px;text-align:center;font-size:0.72rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,0.06)"><div style="font-size:1.5rem;line-height:1">👨‍👩‍👧</div>Family</div>
-    </div>
-
-    <div class="progress-card">
-      <div class="progress-title">📚 Words Mastered</div>
-      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
-      <div class="progress-text" id="progress-text">0 / 60 words</div>
-      <div class="badges-row" id="badges-row"></div>
-    </div>
-
-    <div class="stats-card" id="stats-card" style="display:none">
-      <div class="stat-mini"><div class="stat-mini-value" id="sm-brain">--</div><div class="stat-mini-label">🧠 Brain Power</div></div>
-      <div class="stat-mini"><div class="stat-mini-value" id="sm-avg">--</div><div class="stat-mini-label">Avg Clicks</div></div>
-      <div class="stat-mini"><div class="stat-mini-value" id="sm-clears">0</div><div class="stat-mini-label">Levels Done</div></div>
-    </div>
-
     <div class="champion-badge" id="champion-badge" style="display:none">
       👑 Memory Champion
     </div>
 
     <button class="btn btn-primary" id="btn-play">▶ PLAY</button>
 
+    <div class="mode-row">
+      <button class="mode-btn m-duel" id="btn-duel"><span class="mi">👫</span><b>2 Players</b><small>Play together</small></button>
+      <button class="mode-btn m-rush" id="btn-rush"><span class="mi">⚡</span><b>Rush</b><small id="rush-best-note">Beat the clock</small></button>
+    </div>
+
     <div class="daily-card" id="daily-card">
       <div class="daily-title">🌟 Daily Challenge</div>
       <div class="daily-sub" id="daily-sub">Same cards for everyone today!<br/>Win = fewest clicks</div>
       <div class="daily-status" id="daily-status"></div>
+    </div>
+
+    <div class="progress-card" id="album-card">
+      <div class="progress-title">📚 Words Collected</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-text" id="progress-text">0 / 60 words</div>
+      <div class="badges-row" id="badges-row"></div>
+      <div class="album-hint">📖 Open my album ›</div>
+    </div>
+
+    <div class="stats-card" id="stats-card" style="display:none">
+      <div class="stat-mini"><div class="stat-mini-value" id="sm-brain">--</div><div class="stat-mini-label">🧠 Brain Power</div></div>
+      <div class="stat-mini"><div class="stat-mini-value" id="sm-avg">--</div><div class="stat-mini-label">Avg Clicks</div></div>
+      <div class="stat-mini"><div class="stat-mini-value" id="sm-clears">0</div><div class="stat-mini-label">Levels Done</div></div>
     </div>
 
     <div class="modal-row" style="width:100%;max-width:380px;display:flex;gap:8px">
@@ -1078,17 +1138,26 @@
     <button class="btn btn-icon btn-secondary" id="btn-pause">⏸</button>
     <div class="top-center">
       <div class="theme-badge" id="theme-badge">🐾 Animals</div>
-      <div class="stats-row">
+      <div class="duel-bar" id="duel-bar">
+        <div class="duel-p p0" id="duel-p0"><span class="dn" id="duel-n0">Player 1</span><span class="ds" id="duel-s0">0</span></div>
+        <div class="duel-p p1" id="duel-p1"><span class="ds" id="duel-s1">0</span><span class="dn" id="duel-n1">Player 2</span></div>
+      </div>
+      <div class="stats-row" id="stats-row">
         <div class="stat-pill" id="time-pill"><span class="icon">⏱️</span><span id="ui-time">2:00</span></div>
-        <div class="stat-pill"><span class="icon">👆</span><span id="ui-clicks">0</span></div>
-        <div class="stat-pill"><span class="icon">🎯</span><span id="ui-level">L1</span></div>
+        <div class="stat-pill"><span class="icon" id="ui-clicks-icon">👆</span><span id="ui-clicks">0</span></div>
+        <div class="stat-pill" style="display:none"><span class="icon">🎯</span><span id="ui-level">L1</span></div>
         <div class="stat-pill"><span class="icon">🪙</span><span id="ui-coins">0</span></div>
       </div>
     </div>
     <button class="btn btn-icon btn-tertiary" id="btn-sound">🔊</button>
   </div>
-  <div class="game-area">
+  <div class="game-area" id="game-area">
     <div class="cards-grid" id="cards-grid"></div>
+  </div>
+  <div class="helper-bar" id="helper-bar">
+    <button class="helper-btn" data-help="peek"><span class="hi">👀</span>Peek<small>🪙 30</small></button>
+    <button class="helper-btn" data-help="hint"><span class="hi">💡</span>Hint<small>🪙 15</small></button>
+    <button class="helper-btn" data-help="time"><span class="hi">⏰</span>+15s<small>🪙 20</small></button>
   </div>
 </div>
 
@@ -1121,6 +1190,76 @@
   </div>
 </div>
 
+<!-- ALBUM -->
+<div class="screen" id="screen-album">
+  <div class="screen-inner">
+    <div class="title" style="font-size: clamp(1.8rem, 7vw, 3rem)">📖 My Album</div>
+    <div class="subtitle" id="album-sub">Match cards to collect words!</div>
+    <div class="panel" id="album-panel"></div>
+    <button class="btn btn-secondary" id="btn-album-back">← BACK</button>
+  </div>
+</div>
+
+<!-- 2 PLAYERS: setup -->
+<div class="modal-overlay" id="modal-duel">
+  <div class="modal-box">
+    <div class="modal-title" style="color:#5B7BFF">👫 2 Players</div>
+    <div class="modal-subtitle">Take turns on one screen. Find a pair and you go again!</div>
+    <div class="name-row">
+      <input type="text" class="input-field n0" id="duel-name0" maxlength="10" placeholder="Player 1" />
+      <input type="text" class="input-field n1" id="duel-name1" maxlength="10" placeholder="Player 2" />
+    </div>
+    <div class="small-note" style="margin-top:12px">How many cards?</div>
+    <div class="size-grid">
+      <button class="btn btn-secondary" data-duel="6">12 cards</button>
+      <button class="btn btn-tertiary" data-duel="8">16 cards</button>
+      <button class="btn btn-primary" data-duel="10">20 cards</button>
+      <button class="btn btn-purple" data-duel="12">24 cards</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-tertiary btn-small" onclick="closeModal('modal-duel')">← BACK</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2 PLAYERS: result -->
+<div class="modal-overlay" id="modal-duel-end">
+  <div class="modal-box">
+    <div class="modal-title" id="duel-end-title">🏆 Winner!</div>
+    <div class="modal-subtitle" id="duel-end-sub">Great game!</div>
+    <div class="modal-stats">
+      <div class="stat-item"><div class="stat-value" id="duel-end-s0" style="color:#FF4081">0</div><div class="stat-label" id="duel-end-n0">Player 1</div></div>
+      <div class="stat-item"><div class="stat-value" id="duel-end-s1" style="color:#2F86F6">0</div><div class="stat-label" id="duel-end-n1">Player 2</div></div>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-row">
+        <button class="btn btn-tertiary" id="btn-duel-menu">🏠 MENU</button>
+        <button class="btn btn-primary" id="btn-duel-again">🔄 REMATCH</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RUSH: result -->
+<div class="modal-overlay" id="modal-rush-end">
+  <div class="modal-box">
+    <div class="modal-title" id="rush-end-title" style="color:#FF6B4B">⚡ Time's Up!</div>
+    <div class="modal-subtitle" id="rush-end-sub">Nice run!</div>
+    <div class="modal-stats">
+      <div class="stat-item"><div class="stat-value" id="rush-end-pairs">0</div><div class="stat-label">Pairs</div></div>
+      <div class="stat-item"><div class="stat-value" id="rush-end-boards">0</div><div class="stat-label">Boards</div></div>
+      <div class="stat-item"><div class="stat-value" id="rush-end-best">0</div><div class="stat-label">🏆 Your Best</div></div>
+      <div class="stat-item"><div class="stat-value" id="rush-end-coins">+0</div><div class="stat-label">Coins</div></div>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-row">
+        <button class="btn btn-tertiary" id="btn-rush-menu">🏠 MENU</button>
+        <button class="btn btn-primary" id="btn-rush-again">⚡ AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- HOW TO PLAY -->
 <div class="modal-overlay" id="modal-how">
   <div class="modal-box">
@@ -1133,6 +1272,11 @@
       <p>👑 <b>Champion:</b> Beat L7 FINAL BOSS to become the Memory Champion!</p>
       <p>🌟 <b>Daily Challenge:</b> Same cards for everyone. Fewest clicks wins!</p>
       <p>⚡ <b>Streak:</b> Match in a row for bonus coins.</p>
+      <p>✨ <b>Golden Pair:</b> One lucky pair on every board gives +15 coins.</p>
+      <p>👀 <b>Helpers:</b> Peek, Hint and +15s cost coins. With helpers a level gives up to ⭐⭐.</p>
+      <p>👫 <b>2 Players:</b> Take turns on one screen. Find a pair, go again!</p>
+      <p>⚡ <b>Rush:</b> Clear boards before the clock runs out. Every pair adds time.</p>
+      <p>📖 <b>Album:</b> Every word you match is saved. Tap a card to hear it.</p>
     </div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="closeModal('modal-how')">GOT IT!</button>
@@ -1231,6 +1375,7 @@
     <div class="modal-subtitle">Take a break! 🌸</div>
     <div class="modal-actions">
       <button class="btn btn-primary" id="btn-resume">▶ RESUME</button>
+      <button class="btn btn-purple" id="btn-voice">🗣️ Word voice: ON</button>
       <button class="btn btn-tertiary" id="btn-quit">🏠 QUIT</button>
     </div>
   </div>
@@ -1570,6 +1715,9 @@ let game = {
 // STORAGE
 async function loadPlayer() {
   // UUID를 localStorage에서 가져와 DB 조회 (PetPop/WaterPop 동일 패턴)
+  const cachedFirst = lsGetJson('player_cache');
+  if (cachedFirst) Object.assign(player, cachedFirst);
+  ensurePlayerDefaults();
   const savedId = lsGet('player_id');
   if (savedId) {
     try {
@@ -1609,6 +1757,8 @@ function ensurePlayerDefaults() {
   if (!player.starsPerLevel)              player.starsPerLevel = {};
   if (!player.bestClicksPerLevel)         player.bestClicksPerLevel = {};
   if (!player.dailyHistory)               player.dailyHistory = {};
+  if (!Array.isArray(player.wordsLearned))    player.wordsLearned = [];
+  if (!Array.isArray(player.themesCompleted)) player.themesCompleted = [];
   if (typeof player.isChampion !== 'boolean') player.isChampion = false;
 }
 
@@ -1684,47 +1834,34 @@ async function fetchLeaderboard() {
 }
 
 // Daily Challenge — session 기반 (WaterPop의 daily_date 방식과 동일)
-async function submitDailyLeaderboard(dateKey, bestClicks) {
+async function submitDailyLeaderboard(dateKey, bestClicks, isNewBest, isFirstToday) {
   if (!player._dbId) return;
   try {
-    const today = dateKey;
-    // 오늘 이미 플레이했으면 베스트 갱신 여부 체크
-    const prev = player.dailyHistory[today];
-    const isNewBest = !prev || bestClicks < prev.bestClicks;
-
-    // 세션 INSERT (항상)
     await insertSession({
-      player_id:  player._dbId,
-      mode:       'daily',
-      level:      null,
-      brain_power: Math.round((player.totalPairs * 2 / bestClicks) * 100) || 0,
-      clicks:     bestClicks,
-      daily_date: today
+      player_id:   player._dbId,
+      mode:        'daily',
+      level:       null,
+      brain_power: Math.min(100, Math.round((20 / Math.max(bestClicks, 20)) * 100)),
+      clicks:      bestClicks,
+      daily_date:  dateKey
     });
-
-    // 플레이어 스트릭 업데이트 (WaterPop 동일 패턴)
-    if (isNewBest || !prev) {
-      const yesterday = (() => {
-        const d = new Date(today); d.setDate(d.getDate() - 1);
-        return d.toISOString().slice(0, 10);
-      })();
-      const streakVal = player.dailyHistory[yesterday]
-        ? (player.currentStreak || 0) + 1 : 1;
-      player.currentStreak = streakVal;
-      player.bestStreak = Math.max(player.bestStreak || 0, streakVal);
-      player.dailyHistory[today] = {
-        bestClicks,
-        attempts: (prev?.attempts || 0) + 1
-      };
+    if (isFirstToday) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const yd = new Date(y, m - 1, d - 1);
+      const yKey = yd.getFullYear() + '-' + String(yd.getMonth()+1).padStart(2,'0') + '-' + String(yd.getDate()).padStart(2,'0');
+      player.currentStreak = player.dailyHistory[yKey] ? (player.currentStreak || 0) + 1 : 1;
+      player.bestStreak = Math.max(player.bestStreak || 0, player.currentStreak);
+      lsSetJson('player_cache', player);
+    }
+    if (isNewBest || isFirstToday) {
+      player.bestDailyClicks = Math.min(bestClicks, player.bestDailyClicks || 9999);
       await patchPlayer(player._dbId, {
-        best_daily_clicks: Math.min(bestClicks, player.bestDailyClicks || 9999),
-        current_streak:    streakVal,
-        best_streak:       player.bestStreak,
-        last_daily_date:   today,
+        best_daily_clicks: player.bestDailyClicks,
+        current_streak:    player.currentStreak || 1,
+        best_streak:       player.bestStreak || 1,
+        last_daily_date:   dateKey,
         last_daily_score:  bestClicks
       });
-    } else {
-      player.dailyHistory[today].attempts = (prev.attempts || 0) + 1;
     }
   } catch(e) {}
 }
@@ -1852,7 +1989,7 @@ const sound = {
     setTimeout(() => this.play(1568, 0.10, 'triangle', 0.18), 110);
     setTimeout(() => this.play(2093, 0.15, 'sine', 0.14), 180);
   },
-  tap() { this.play(700, 0.04, 'square', 0.08); },
+  tap() { this.play(760, 0.05, 'triangle', 0.12); },
   lastHeartbeat: 0,
   heartbeat() {
     const now = Date.now();
@@ -2292,8 +2429,11 @@ function startGame(level) {
   document.getElementById('ui-level').textContent = 'L' + level;
   document.getElementById('ui-coins').textContent = player.coins;
   document.getElementById('ui-clicks').textContent = '0';
-  document.getElementById('theme-badge').textContent = themeLabel;
+  document.getElementById('theme-badge').textContent = 'L' + level + ' · ' + themeLabel;
   updateTimerDisplay();
+  game.mode = 'level'; game.helped = false; game.bonusTime = 0;
+  game.goldPair = Math.floor(Math.random() * cfg.pairs);
+  setModeUI();
 
   renderCards();
   fitCards();
@@ -2349,6 +2489,9 @@ function startDaily() {
   document.getElementById('theme-badge').textContent = '🌟 Daily Challenge';
   document.getElementById('ui-time').textContent = '∞';
   document.getElementById('time-pill').classList.remove('danger', 'critical');
+  game.mode = 'daily'; game.helped = false;
+  game.goldPair = Math.floor(rng() * 10);
+  setModeUI();
 
   renderCards();
   fitCards();
@@ -2370,7 +2513,8 @@ function pickGrid(n, vw, vh) {
 
   let best = { cols: isMobile ? 3 : 4, rows: Math.ceil(n / (isMobile ? 3 : 4)), size: 0 };
   const gap = isMobile ? 6 : 8;
-  const padH = isMobile ? 80 : 120;  // smaller header offset on mobile
+  const hb = document.getElementById('helper-bar');
+  const padH = (isMobile ? 112 : 128) + (hb && hb.style.display !== 'none' ? 80 : 0);
   const padW = isMobile ? 16 : 24;
   for (let cols = (isMobile ? 2 : 3); cols <= Math.min(n, maxCols); cols++) {
     const rows = Math.ceil(n / cols);
@@ -2384,7 +2528,7 @@ function pickGrid(n, vw, vh) {
       best = { cols, rows, size };
     }
   }
-  const minSize = isMobile ? 52 : 60;
+  const minSize = isMobile ? 40 : 60;
   const maxSize = isMobile ? 110 : 155;
   best.size = Math.max(minSize, Math.min(maxSize, best.size));
   return best;
@@ -2415,7 +2559,7 @@ function renderCards() {
   const cardH = Math.round(cardW / CARD_ASPECT);
   game.cards.forEach((c, idx) => {
     const el = document.createElement('div');
-    el.className = 'card';
+    el.className = 'card' + (c.pairId === game.goldPair ? ' gold' : '');
     el.dataset.id = c.id;
     el.style.cssText = `width:${cardW}px;height:${cardH}px;min-width:${cardW}px;min-height:${cardH}px;animation-delay:${idx * 0.025}s;`;
     const cardImg = CARD_IMGS[c.word];
@@ -2432,6 +2576,7 @@ function renderCards() {
           <div class="card-word">${c.word}</div>
         </div>`;
     el.innerHTML = `${backContent}${frontContent}`;
+    if (c.pairId === game.goldPair) el.querySelector('.card-front').insertAdjacentHTML('beforeend', '<div class="gold-tag">✨</div>');
     el.addEventListener('click', () => onCardTap(c.id));
     grid.appendChild(el);
   });
@@ -2452,7 +2597,7 @@ function onCardTap(id) {
   sound.flip();
   game.flippedIds.push(id);
   game.clicks++;
-  document.getElementById('ui-clicks').textContent = game.clicks;
+  if (game.mode !== 'rush') document.getElementById('ui-clicks').textContent = game.clicks;
   
   if (game.flippedIds.length === 2) {
     game.locked = true;
@@ -2473,12 +2618,13 @@ function checkMatch() {
     game.streak++;
     if (game.streak > game.bestStreak) game.bestStreak = game.streak;
 
-    // Word learning — only for single-theme levels (themeIdx >= 0)
-    if (game.themeIdx >= 0) {
-      const theme = THEMES_DATA[game.themeIdx];
-      const wordKey = theme.id + ':' + a.word;
-      if (!player.wordsLearned.includes(wordKey)) player.wordsLearned.push(wordKey);
-    }
+    // Words: every mode fills the album
+    learnWord(a.word);
+    speakWord(a.word);
+    const isGold = a.pairId === game.goldPair;
+    if (isGold) goldBonus();
+    if (game.mode === 'duel') { duel.scores[duel.turn] += isGold ? 2 : 1; updateDuelBar(); }
+    if (game.mode === 'rush') { rush.pairs++; game.timeLeft += 3; updateTimerDisplay(); document.getElementById('ui-clicks').textContent = rush.pairs; }
 
     showWordPop(a.word, elA);
 
@@ -2524,6 +2670,7 @@ function checkMatch() {
         spawnConfetti(Math.min(s * 15, 150));
       }
       document.getElementById('ui-coins').textContent = player.coins;
+      updateHelperBar();
     }
 
     if (game.matchedCount === game.totalPairs) {
@@ -2543,6 +2690,10 @@ function checkMatch() {
       elB.classList.remove('flipped', 'miss-flash');
       game.flippedIds = [];
       game.locked = false;
+      if (game.mode === 'duel') {
+        duel.turn = duel.turn ? 0 : 1; updateDuelBar();
+        showBanner(duel.names[duel.turn] + "'s turn", duel.turn ? '#2F86F6' : '#FF4081');
+      }
     }, 600);
   }
 }
@@ -2642,6 +2793,8 @@ function calculateStars(brainPct, timeUsed, totalTime) {
 }
 
 async function onLevelComplete() {
+  if (game.mode === 'duel') { duelEnd(); return; }
+  if (game.mode === 'rush') { rushBoardCleared(); return; }
   stopTimer();
   clearCriticalState();
   sound.stopBgm();
@@ -2661,7 +2814,7 @@ async function onLevelComplete() {
     };
     player.coins += isNewBest ? 50 : 10; // daily reward
     await savePlayer();
-    await submitDailyLeaderboard(dateKey, player.dailyHistory[dateKey].bestClicks);
+    await submitDailyLeaderboard(dateKey, player.dailyHistory[dateKey].bestClicks, isNewBest, prev.attempts === 0);
 
     document.getElementById('win-title').textContent = isNewBest ? '🌟 NEW DAILY BEST!' : 'Daily Done! 🌟';
     document.getElementById('win-subtitle').textContent = `Today's best: ${player.dailyHistory[dateKey].bestClicks} clicks`;
@@ -2688,12 +2841,12 @@ async function onLevelComplete() {
 
   // --- NORMAL LEVEL PATH ---
   const cfg = LEVELS[game.level - 1];
-  const used = cfg.time - game.timeLeft;
+  const used = Math.max(0, cfg.time + (game.bonusTime || 0) - game.timeLeft);
   const perfectClicks = cfg.pairs * 2;
   const yourClicks = game.clicks;
   const brainPct = Math.min(100, Math.round((perfectClicks / Math.max(yourClicks, perfectClicks)) * 100));
   const rating = brainRating(brainPct);
-  const stars = calculateStars(brainPct, used, cfg.time);
+  const stars = Math.min(calculateStars(brainPct, used, cfg.time), game.helped ? 2 : 3);
 
   // Bonus coins
   let coinsEarned = used <= cfg.time / 2 ? 30 : 5;
@@ -2706,7 +2859,7 @@ async function onLevelComplete() {
   player.totalClicks += yourClicks;
   player.totalClears += 1;
   const prevBest = player.bestClicksPerLevel[game.level];
-  const isNewBest = !prevBest || yourClicks < prevBest;
+  const isNewBest = !game.helped && (!prevBest || yourClicks < prevBest);
   if (isNewBest) player.bestClicksPerLevel[game.level] = yourClicks;
   // Stars: save best stars
   const prevStars = player.starsPerLevel[game.level] || 0;
@@ -2742,7 +2895,7 @@ async function onLevelComplete() {
   let titleText = isNewBest ? '🌟 NEW BEST! 🌟' : (used <= cfg.time/2 ? 'Super Fast! ⚡' : 'Cleared! 🎉');
   if (cfg.boss) titleText = isNewChampion ? '👑 MEMORY CHAMPION! 👑' : '👑 BOSS CLEARED!';
   document.getElementById('win-title').textContent = titleText;
-  document.getElementById('win-subtitle').textContent = stars === 3 ? '⭐⭐⭐ Perfect!' : (stars === 2 ? '⭐⭐ Well done!' : '⭐ Cleared!');
+  document.getElementById('win-subtitle').textContent = (stars === 3 ? '⭐⭐⭐ Perfect!' : (stars === 2 ? '⭐⭐ Well done!' : '⭐ Cleared!')) + (game.helped ? ' (helpers used: up to ⭐⭐)' : '');
   document.getElementById('win-time').textContent = fmtTime(used);
   document.getElementById('win-coins').textContent = '+' + coinsEarned;
   document.getElementById('win-streak').textContent = game.bestStreak;
@@ -2754,7 +2907,7 @@ async function onLevelComplete() {
 
   document.getElementById('win-clicks').textContent = yourClicks;
   document.getElementById('win-perfect').textContent = perfectClicks;
-  document.getElementById('win-best').textContent = player.bestClicksPerLevel[game.level];
+  document.getElementById('win-best').textContent = player.bestClicksPerLevel[game.level] || '--';
 
   renderStars(stars);
 
@@ -2781,6 +2934,7 @@ function renderStars(count) {
 }
 
 function onTimeUp() {
+  if (game.mode === 'rush') { rushEnd(); return; }
   stopTimer();
   sound.stopBgm();
   sound.lose();
@@ -2945,6 +3099,286 @@ document.getElementById('btn-lose-menu').addEventListener('click', () => {
   showScreen('screen-start');
 });
 
+// ==================================================
+// v4 — 2 Players, Rush, helpers, golden pair, word voice, album
+// ==================================================
+const $id = (id) => document.getElementById(id);
+const cardEl = (id) => document.querySelector(`#cards-grid .card[data-id="${id}"]`);
+
+// ---- word voice (the device reads the matched word aloud) ----
+const SPEAK_AS = { ICECREAM: 'ice cream' };
+function speakWord(word) {
+  if (!player.soundOn || player.voiceOn === false) return;
+  try {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance((SPEAK_AS[word] || word).toLowerCase());
+    u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1.15;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function refreshVoiceBtn() {
+  $id('btn-voice').textContent = '🗣️ Word voice: ' + (player.voiceOn === false ? 'OFF' : 'ON');
+}
+
+// ---- words: every mode fills the album ----
+function themeOfWord(word) { return THEMES_DATA.find(t => t.items.some(it => it.word === word)); }
+function learnWord(word) {
+  const t = themeOfWord(word); if (!t) return;
+  const key = t.id + ':' + word;
+  if (!player.wordsLearned.includes(key)) player.wordsLearned.push(key);
+}
+
+// ---- small banner in the middle of the screen ----
+function showBanner(text, color) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.style.cssText = `
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); white-space: nowrap;
+    font-family: 'Bagel Fat One', cursive; font-size: clamp(1.3rem, 6vw, 2rem);
+    color: ${color}; text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 4px 0 rgba(0,0,0,0.18);
+    z-index: 999; pointer-events: none;
+    animation: streakPop 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1400);
+}
+
+// ---- shared round setup for the new modes ----
+function buildCards(items) {
+  const styles = shuffle([...PAIR_STYLES]);
+  const cards = [];
+  items.forEach((item, i) => {
+    const style = styles[i % styles.length];
+    cards.push({ id: i*2,   pairId: i, emoji: item.emoji, word: item.word, style, flipped: false, matched: false });
+    cards.push({ id: i*2+1, pairId: i, emoji: item.emoji, word: item.word, style, flipped: false, matched: false });
+  });
+  return shuffle(cards);
+}
+function resetRound(mode) {
+  stopTimer(); clearCriticalState();
+  game.level = 0; game.themeIdx = -1;
+  game.matchedCount = 0; game.flippedIds = [];
+  game.paused = false; game.locked = true;
+  game.streak = 0; game.bestStreak = 0; game.clicks = 0;
+  game.isDaily = false; game.isBoss = false; game.criticalActive = false;
+  game.mode = mode; game.helped = false;
+  document.body.classList.remove('boss-mode');
+}
+function setModeUI() {
+  const m = game.mode, isDuel = m === 'duel', helpers = (m === 'level' || m === 'rush');
+  $id('duel-bar').style.display = isDuel ? 'flex' : 'none';
+  $id('stats-row').style.display = isDuel ? 'none' : 'flex';
+  $id('helper-bar').style.display = helpers ? 'flex' : 'none';
+  $id('game-area').classList.toggle('with-helpers', helpers);
+  $id('ui-clicks-icon').textContent = m === 'rush' ? '⚡' : '👆';
+  if (isDuel) $id('theme-badge').textContent = '👫 2 Players';
+  if (m === 'rush') $id('theme-badge').textContent = '⚡ Rush';
+  $id('ui-coins').textContent = player.coins;
+  updateHelperBar();
+}
+function goHome() {
+  document.body.classList.remove('boss-mode');
+  refreshDailyCard(); updateGreeting(); renderProgress();
+  showScreen('screen-start');
+}
+
+// ---- golden pair: one lucky pair on every board ----
+function goldBonus() {
+  player.coins += 15;
+  $id('ui-coins').textContent = player.coins;
+  showBanner('✨ GOLDEN PAIR! +15 🪙', '#F59E00');
+  updateHelperBar();
+  spawnConfetti(25);
+  sound.buy();
+}
+
+// ---- helpers (levels + rush) ----
+const HELP_COST = { peek: 30, hint: 15, time: 20 };
+function updateHelperBar() {
+  document.querySelectorAll('#helper-bar .helper-btn').forEach(b => {
+    b.classList.toggle('off', player.coins < HELP_COST[b.dataset.help]);
+  });
+}
+function useHelper(kind) {
+  if (game.locked || game.paused) return;
+  if (!(game.mode === 'level' || game.mode === 'rush')) return;
+  if (player.coins < HELP_COST[kind]) { showModal('modal-cantbuy'); return; }
+  if (kind === 'peek') {
+    game.locked = true;
+    const targets = game.cards.filter(c => !c.matched && !c.flipped);
+    targets.forEach(c => { const el = cardEl(c.id); if (el) el.classList.add('flipped'); });
+    setTimeout(() => {
+      targets.forEach(c => { if (!c.matched && !c.flipped) { const el = cardEl(c.id); if (el) el.classList.remove('flipped'); } });
+      if (game.timerId) game.locked = false;
+    }, 1400);
+  } else if (kind === 'hint') {
+    let a, b;
+    if (game.flippedIds.length === 1) {
+      a = game.cards.find(c => c.id === game.flippedIds[0]);
+    } else {
+      const left = game.cards.filter(c => !c.matched);
+      a = left[Math.floor(Math.random() * left.length)];
+    }
+    b = game.cards.find(c => c.pairId === a.pairId && c.id !== a.id);
+    [a, b].forEach(c => { const el = cardEl(c.id); if (!el) return; el.classList.add('hint'); setTimeout(() => el.classList.remove('hint'), 1900); });
+  } else {
+    game.timeLeft += 15; game.bonusTime = (game.bonusTime || 0) + 15; updateTimerDisplay();
+    showBanner('+15s ⏱', '#2BC78B');
+  }
+  player.coins -= HELP_COST[kind];
+  game.helped = true;
+  $id('ui-coins').textContent = player.coins;
+  sound.buy();
+  updateHelperBar();
+  savePlayer();
+}
+
+// ---- 2 PLAYERS (one screen, take turns) ----
+const duel = { names: ['Player 1', 'Player 2'], scores: [0, 0], turn: 0, pairs: 8 };
+function openDuelSetup() {
+  const saved = player.duelNames || [player.nickname || '', ''];
+  $id('duel-name0').value = saved[0] || '';
+  $id('duel-name1').value = saved[1] || '';
+  showModal('modal-duel');
+}
+function startDuel(pairs) {
+  duel.names = [$id('duel-name0').value.trim() || 'Player 1', $id('duel-name1').value.trim() || 'Player 2'];
+  player.duelNames = duel.names.slice(); lsSetJson('player_cache', player);
+  duel.pairs = pairs; duel.scores = [0, 0]; duel.turn = Math.random() < 0.5 ? 0 : 1;
+  closeModal('modal-duel'); closeModal('modal-duel-end');
+  resetRound('duel');
+  game.totalPairs = pairs; game.timeLeft = 99999;
+  game.cards = buildCards(getItemsForLevel(-1, pairs));
+  game.goldPair = Math.floor(Math.random() * pairs);
+  setModeUI(); renderCards(); fitCards(); showScreen('screen-game');
+  sound.init(); sound.resume(); sound.startBgm();
+  updateDuelBar();
+  game.locked = false;
+  showBanner(duel.names[duel.turn] + ' goes first!', duel.turn ? '#2F86F6' : '#FF4081');
+}
+function updateDuelBar() {
+  [0, 1].forEach(i => {
+    $id('duel-n' + i).textContent = duel.names[i];
+    $id('duel-s' + i).textContent = duel.scores[i];
+    $id('duel-p' + i).classList.toggle('on', duel.turn === i);
+  });
+}
+function duelEnd() {
+  sound.stopBgm(); sound.win(); spawnConfetti(100);
+  game.locked = true;
+  const [a, b] = duel.scores;
+  $id('duel-end-title').textContent = a === b ? "It's a tie! 🤝" : '🏆 ' + duel.names[a > b ? 0 : 1] + ' wins!';
+  $id('duel-end-sub').textContent = a === b ? 'Two great memories!' : 'Great game, both of you!';
+  [0, 1].forEach(i => { $id('duel-end-n' + i).textContent = duel.names[i]; $id('duel-end-s' + i).textContent = duel.scores[i]; });
+  player.coins += 10;
+  savePlayer();
+  setTimeout(() => showModal('modal-duel-end'), 500);
+}
+
+// ---- RUSH (endless boards against the clock) ----
+const rush = { pairs: 0, boards: 0 };
+function startRush() {
+  rush.pairs = 0; rush.boards = 0;
+  closeModal('modal-rush-end');
+  resetRound('rush');
+  game.timeLeft = 60;
+  setModeUI();
+  rushDeal();
+  showScreen('screen-game');
+  sound.init(); sound.resume(); sound.startBgm();
+  updateTimerDisplay();
+  startTimer();
+}
+function rushDeal() {
+  const pairs = Math.min(4 + rush.boards, 8);
+  game.totalPairs = pairs; game.matchedCount = 0; game.flippedIds = [];
+  game.cards = buildCards(getItemsForLevel(-1, pairs));
+  game.goldPair = Math.floor(Math.random() * pairs);
+  renderCards(); fitCards();
+  $id('ui-clicks').textContent = rush.pairs;
+  game.locked = false;
+}
+function rushBoardCleared() {
+  rush.boards++;
+  game.locked = true;
+  game.timeLeft += 10; updateTimerDisplay();
+  sound.streak(); spawnConfetti(30);
+  showBanner('Board ' + rush.boards + ' clear! +10s ⏱', '#2BC78B');
+  setTimeout(() => { if (game.mode === 'rush' && game.timerId) rushDeal(); }, 750);
+}
+function rushEnd() {
+  stopTimer(); sound.stopBgm(); clearCriticalState(); sound.win();
+  game.locked = true;
+  const coins = rush.pairs * 2;
+  const prevBest = player.rushBest || 0;
+  const isBest = rush.pairs > prevBest;
+  if (isBest) player.rushBest = rush.pairs;
+  player.coins += coins;
+  savePlayer();
+  if (isBest && rush.pairs > 0) spawnConfetti(80);
+  $id('rush-end-title').textContent = isBest && rush.pairs > 0 ? '🌟 NEW BEST!' : "⚡ Time's Up!";
+  $id('rush-end-sub').textContent = rush.pairs >= 20 ? 'Lightning brain! ⚡🧠' : rush.pairs >= 10 ? 'Super fast!' : 'Nice run — try again!';
+  $id('rush-end-pairs').textContent = rush.pairs;
+  $id('rush-end-boards').textContent = rush.boards;
+  $id('rush-end-best').textContent = player.rushBest || 0;
+  $id('rush-end-coins').textContent = '+' + coins;
+  setTimeout(() => showModal('modal-rush-end'), 400);
+}
+function refreshRushNote() {
+  $id('rush-best-note').textContent = player.rushBest ? 'Best: ' + player.rushBest + ' pairs' : 'Beat the clock';
+}
+
+// ---- ALBUM ----
+function renderAlbum() {
+  const box = $id('album-panel'); box.innerHTML = '';
+  let got = 0, total = 0;
+  THEMES_DATA.forEach(t => {
+    const have = t.items.filter(it => player.wordsLearned.includes(t.id + ':' + it.word)).length;
+    const head = document.createElement('div'); head.className = 'album-head';
+    head.innerHTML = `<div>${t.icon} ${t.name}</div><span>${have} / ${t.items.length}</span>`;
+    const grid = document.createElement('div'); grid.className = 'album-grid';
+    t.items.forEach(it => {
+      total++;
+      const has = player.wordsLearned.includes(t.id + ':' + it.word);
+      const cell = document.createElement('div');
+      cell.className = 'album-cell' + (has ? ' got' : '');
+      if (has) {
+        got++;
+        const img = CARD_IMGS[it.word];
+        cell.innerHTML = img ? `<div class="ai" style="background-image:url('${img}')"></div>`
+                             : `<div class="ae">${it.emoji}</div><div class="aw">${it.word}</div>`;
+        cell.addEventListener('click', () => {
+          sound.tap(); speakWord(it.word);
+          cell.classList.remove('boing'); void cell.offsetWidth; cell.classList.add('boing');
+        });
+      } else {
+        cell.innerHTML = '<div class="ae">❓</div>';
+      }
+      grid.appendChild(cell);
+    });
+    box.appendChild(head); box.appendChild(grid);
+  });
+  $id('album-sub').textContent = got >= total ? 'All ' + total + ' words collected! 🎉' : got + ' / ' + total + ' words — tap a card to hear it';
+}
+
+// ---- events for the new things ----
+$id('btn-duel').addEventListener('click', () => { sound.init(); sound.resume(); sound.tap(); openDuelSetup(); });
+document.querySelectorAll('[data-duel]').forEach(b => b.addEventListener('click', () => { sound.tap(); startDuel(parseInt(b.dataset.duel, 10)); }));
+$id('btn-duel-again').addEventListener('click', () => startDuel(duel.pairs));
+$id('btn-duel-menu').addEventListener('click', () => { closeModal('modal-duel-end'); goHome(); });
+$id('btn-rush').addEventListener('click', () => { sound.init(); sound.resume(); sound.tap(); startRush(); });
+$id('btn-rush-again').addEventListener('click', () => startRush());
+$id('btn-rush-menu').addEventListener('click', () => { closeModal('modal-rush-end'); refreshRushNote(); goHome(); });
+document.querySelectorAll('#helper-bar .helper-btn').forEach(b => b.addEventListener('click', () => useHelper(b.dataset.help)));
+$id('album-card').addEventListener('click', () => { sound.init(); sound.resume(); sound.tap(); renderAlbum(); showScreen('screen-album'); });
+$id('btn-album-back').addEventListener('click', () => { sound.tap(); goHome(); });
+$id('btn-voice').addEventListener('click', () => {
+  player.voiceOn = player.voiceOn === false;
+  lsSetJson('player_cache', player);
+  refreshVoiceBtn();
+  if (player.voiceOn) speakWord('hello');
+});
+
 function unlockAudio() {
   sound.init(); sound.resume();
   document.removeEventListener('click', unlockAudio);
@@ -2969,6 +3403,7 @@ window.addEventListener('resize', () => {
   updateGreeting();
   renderProgress();
   refreshDailyCard();
+  refreshRushNote(); refreshVoiceBtn();
   document.getElementById('btn-sound').textContent = player.soundOn ? '🔊' : '🔇';
 })();
 </script>
